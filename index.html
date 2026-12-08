@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#190711">
+<title>A Hundred Names, One Queen 🌹</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:radial-gradient(ellipse at 50% 30%,#64182f,#280b19 55%,#10050c);
+ color:#fff0e7;font-family:Georgia,serif;overflow-x:hidden
+}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#ffe3b1;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{to{opacity:1;transform:scale(2)}}
+.page{
+ min-height:100vh;display:none;position:relative;z-index:1;
+ padding:35px 16px 45px;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center
+}
+.page.active{display:flex;animation:appear .7s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.kicker{font:10px Arial,sans-serif;letter-spacing:4px;color:#e9c28f;text-transform:uppercase}
+h1{font-size:clamp(37px,9vw,60px);font-weight:normal;line-height:1.05;margin:17px 0 8px}
+h1 em{color:#f4b5ac}
+.subtitle{font-size:13px;color:#e4c4b8;letter-spacing:2px}
+.line{width:60px;height:1px;background:#d7ad75;margin:18px auto}
+.stage{
+ width:100%;height:290px;position:relative;display:flex;
+ align-items:center;justify-content:center;margin:4px auto;
+}
+.halo{position:absolute;width:190px;height:190px;border-radius:50%;background:#e13d66;filter:blur(65px);opacity:.23}
+#rose3d{position:relative;width:220px;height:220px;transform:rotateZ(0deg);will-change:transform}
+#flower{position:absolute;inset:0}
+.petal{
+ position:absolute;left:50%;top:50%;
+ width:66px;height:91px;margin-left:-33px;margin-top:-45px;
+ transform-origin:50% 100%;
+ border-radius:75% 75% 45% 45%;
+ background:linear-gradient(145deg,#ffaaa5,#e64b68 38%,#a81743 78%,#550c2a);
+ border:1px solid #ffc0ad99;
+ box-shadow:inset 3px 4px 10px #ffd5c444,inset -4px -5px 9px #4a092277,0 4px 10px #08000777;
+ display:flex;align-items:center;justify-content:center;
+ padding:5px 3px 12px;color:#fff8eb;
+ font-size:7px;font-style:italic;line-height:1.2;text-align:center;
+ text-shadow:0 1px 4px #5b071e;
+ overflow:hidden;overflow-wrap:anywhere;
+}
+.petal.inner{
+ width:51px;height:70px;margin-left:-25px;margin-top:-35px;
+ font-size:6px;
+ background:linear-gradient(145deg,#ffc0ad,#e94b68 48%,#8e123a);
+}
+.petal.core{
+ width:35px;height:49px;margin-left:-17px;margin-top:-24px;
+ font-size:5px;
+ background:linear-gradient(145deg,#ffd2a7,#d93559 60%,#79102f);
+}
+.center{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:32px;height:32px;border-radius:50%;display:flex;
+ align-items:center;justify-content:center;color:#fff2d6;
+ font-size:15px;z-index:10;
+ background:radial-gradient(circle at 35% 30%,#ffca83,#d7465a 55%,#710e31);
+ border:1px solid #ffdaa0;box-shadow:0 0 20px #ffba7a99;
+}
+.stem{
+ position:absolute;left:50%;top:67%;width:7px;height:78px;
+ transform:translateX(-50%) rotate(4deg);
+ background:linear-gradient(90deg,#15422b,#62a56b,#17442c);
+ border-radius:100%;z-index:-1
+}
+.leaf{position:absolute;width:55px;height:25px;background:linear-gradient(130deg,#7cb477,#205b3b);border-radius:100% 0 100% 0}
+.leaf.one{left:calc(50% + 2px);top:76%;transform:rotate(-20deg)}
+.leaf.two{left:calc(50% - 53px);top:82%;transform:scaleX(-1) rotate(-18deg)}
+.caption{font:9px Arial,sans-serif;letter-spacing:2px;color:#e4b8a9;margin:7px 0}
+.status{font-size:12px;color:#e4c4b8;min-height:20px;margin:5px 0 10px}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:5px auto 12px}
+button{
+ border:1px solid #e4bd82;padding:14px 20px;
+ background:linear-gradient(120deg,#d9a76c,#f0d1a0);
+ color:#32101b;font:10px Arial,sans-serif;letter-spacing:1.5px;
+ text-transform:uppercase;cursor:pointer;min-width:135px
+}
+button:disabled{opacity:.4;cursor:not-allowed}
+#stopBtn{background:transparent;color:#f1c995}
+#nextButton{display:block;margin:4px auto 0;min-width:225px}
+.footer{font:9px Arial,sans-serif;letter-spacing:3px;color:#b88b84;margin-top:24px}
+.extra-wrap{width:min(100%,650px);margin:35px auto 5px}
+.extra-title{font-size:23px;color:#f5c6b4;margin:0 0 7px}
+.extra-intro{font-size:13px;color:#e3b8b8;line-height:1.7;margin:0 auto 18px}
+.extra-names{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+}
+.extra-name{
+ padding:10px 7px;border:1px solid #d78ca855;
+ border-radius:9px;background:#ffffff0b;color:#ffe4e7;
+ font-size:12px;line-height:1.35
+}
+.letter{
+ width:min(100%,450px);padding:27px 21px;
+ background:linear-gradient(145deg,#fff0d9,#e9d2b5);
+ color:#39242a;box-shadow:0 20px 65px #0008;text-align:left
+}
+.letter h2{text-align:center;color:#9b3b4e;font-size:31px;font-weight:normal}
+.letter p{font-size:15px;line-height:1.8;color:#594148}
+.letter .dua{text-align:center;color:#945a43;font-style:italic}
+.letter .signature{text-align:right;color:#9b3b4e;font-size:22px;font-style:italic}
+.back{background:transparent;color:#edc994;margin-top:20px}
+@media(max-height:700px){
+ .page{padding-top:22px;padding-bottom:25px}
+ .stage{height:245px}
+ #rose3d{transform:scale(.88)}
+}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+
+<section class="page active" id="rosePage">
+ <div class="kicker">A masterpiece made for one queen</div>
+ <h1>A Hundred Names,<br><em>One Queen.</em></h1>
+ <div class="subtitle">For my Sarauniya ta 💜</div>
+ <div class="line"></div>
+
+ <div class="stage">
+  <div class="halo"></div>
+  <div id="rose3d">
+   <div id="flower"></div>
+   <div class="center">♥</div>
+  </div>
+  <div class="stem"></div>
+  <div class="leaf one"></div>
+  <div class="leaf two"></div>
+ </div>
+
+ <div class="caption">42 READABLE PETALS · 100 BEAUTIFUL NAMES</div>
+ <div class="status" id="status">Your rose is waiting for you. 🌹</div>
+
+ <div class="controls">
+  <button id="spinBtn" onclick="spinRose()">✧ Spin my rose</button>
+  <button id="stopBtn" onclick="stopRose()" disabled>Stop the rose</button>
+ </div>
+
+ <button id="nextButton" onclick="showLetter()">Continue to your letter →</button>
+
+ <div class="extra-wrap">
+  <div class="extra-title">And 58 more names for you...</div>
+  <p class="extra-intro">Because one rose could never hold all the beautiful things I want to call you. 💗</p>
+  <div class="extra-names" id="extraNames"></div>
+ </div>
+
+ <div class="footer">CREATED WITH LOVE · FROM YOUR HAMZAIN</div>
+</section>
+
+<section class="page" id="letterPage">
+ <div class="kicker">A letter from the heart</div>
+ <h1 style="font-size:43px"><em>My Beautiful Queen</em></h1>
+ <div class="line"></div>
+
+ <div class="letter">
+  <h2>My Sarauniya ta, 🌹</h2>
+  <p>If I had a hundred languages, I would still find a hundred more ways to call you beautiful.</p>
+  <p>Hayati, My Darling Zainab, My Mrs Muhammad, my sweetheart, my princess, my angel, my sunshine, my beloved, my precious jewel, my everything...</p>
+  <p>Each name is a little expression of affection, but none of them could ever fully describe how much I appreciate the person behind them.</p>
+  <p>I appreciate your heart, your laughter, your kindness, your dreams, your efforts and the little things you do that make ordinary days feel special.</p>
+  <p>I hope you never forget how precious you are. You deserve tenderness, happiness, respect, peace and beautiful reasons to smile.</p>
+  <p>I pray that we continue growing, supporting each other, celebrating each other's victories and placing our hopes in Allah. May the chapters ahead be filled with halal happiness, sincere love and countless reasons to say Alhamdulillah.</p>
+  <p class="dua">May Allah protect your heart, illuminate your path, bless your dreams and grant you goodness in this life and the next. Ameen. 🤲</p>
+  <p class="signature">With all my love,<br>Your Hamzain 💜</p>
+ </div>
+ <button class="back" onclick="showRose()">↶ Back to your rose</button>
+ <div class="footer">ONE ROSE · A HUNDRED WAYS TO SAY I LOVE YOU</div>
+</section>
+
+<script>
+const roseNames=[
+"Sarauniya ta","Hayati","My Darling Zainab","My Mrs Muhammad",
+"My Queen","My Princess","My Love","My Beloved","My Sweetheart",
+"My Habibti","My Angel","My Sunshine","My Precious","My Heart",
+"My Everything","My Rose","My Noor","My Happiness",
+"My Treasure","My Empress","My Jewel","My Sweet Girl",
+"My Wifey","My Jaan","My Dearest","My Honey",
+"My Darling","My Lovebird","My Favourite Person",
+"My Queen of Hearts","My Soulmate","My Cutie",
+"My Blossom","My World","My One and Only",
+"My Star","My Flower","My Pearl","My Moonlight",
+"My Blessing","My Beautiful One","My Forever"
+];
+
+const extraNames=[
+"My Sweetest","My Darling Heart","My Heart's Desire","My Golden Girl",
+"My Lovely Lady","My Dream Girl","My Favourite Smile","My Safe Place",
+"My Home","My Sweet Companion","My Gentle Heart","My Little Miracle",
+"My Precious Jewel","My Sunshine Girl","My Starlight","My Morning Star",
+"My Evening Light","My Sweet Melody","My Heartbeat","My Dearest Love",
+"My Angel Face","My Beautiful Soul","My Joy","My Peace",
+"My Calm","My Favourite Blessing","My Rosebud","My Butterfly",
+"My Dove","My Cherry Blossom","My Sweet Pea","My Cupcake",
+"My Sugar","My Honeybee","My Sweet Love","My Darling Queen",
+"My Lady","My Empress of Hearts","My Pretty One","My Lovely One",
+"My Beloved Girl","My Special One","My Moon","My Universe",
+"My Galaxy","My Little Sunshine","My Sweet Zainab","Ya Rouhi",
+"Ya Qalbi","Ya Hayati","Ya Omri","Habibti","Malikati",
+"Amirati","Qurrata Ayni","My Precious Soul","My Dearest Treasure",
+"My Sweetheart Forever","My Favourite Blessing"
+];
+
+const flower=document.getElementById("flower");
+const layers=[
+ {count:18,radius:75,offset:0,cls:""},
+ {count:15,radius:53,offset:12,cls:"inner"},
+ {count:9,radius:31,offset:0,cls:"core"}
+];
+
+let index=0;
+layers.forEach(layer=>{
+ for(let i=0;i<layer.count;i++){
+  const petal=document.createElement("div");
+  petal.className="petal "+layer.cls;
+  const angle=360/layer.count*i+layer.offset;
+  petal.style.transform=`rotate(${angle}deg) translateY(-${layer.radius}px)`;
+  petal.style.zIndex=layer.radius;
+  petal.textContent=roseNames[index++];
+  flower.appendChild(petal);
+ }
+});
+
+document.getElementById("extraNames").innerHTML=
+ extraNames.map((name,i)=>`<div class="extra-name">${String(i+43).padStart(2,"0")}. ${name}</div>`).join("");
+
+const rose=document.getElementById("rose3d");
+const spinBtn=document.getElementById("spinBtn");
+const stopBtn=document.getElementById("stopBtn");
+const statusText=document.getElementById("status");
+
+let angle=0,spinning=false,animationFrame=null,lastTime=0,speed=.045;
+
+function renderRose(){
+ rose.style.transform=`rotateZ(${angle}deg)`;
+}
+function animate(time){
+ if(!spinning)return;
+ if(!lastTime)lastTime=time;
+ const delta=Math.min(time-lastTime,40);
+ lastTime=time;
+ angle+=speed*delta;
+ renderRose();
+ animationFrame=requestAnimationFrame(animate);
+}
+function spinRose(){
+ if(spinning)return;
+ spinning=true;lastTime=0;speed=.045;
+ spinBtn.disabled=true;stopBtn.disabled=false;
+ statusText.textContent="Your rose is dancing clockwise for you! 🌹";
+ animationFrame=requestAnimationFrame(animate);
+}
+function stopRose(){
+ if(!spinning)return;
+ spinning=false;
+ cancelAnimationFrame(animationFrame);
+ stopBtn.disabled=true;
+ statusText.textContent="Your rose is gently slowing down... 💗";
+ let velocity=speed,previous=0;
+ function slowDown(time){
+  if(!previous)previous=time;
+  const delta=Math.min(time-previous,40);
+  previous=time;
+  velocity*=Math.pow(.94,delta/16);
+  angle+=velocity*delta;
+  renderRose();
+  if(velocity>.0005){
+   animationFrame=requestAnimationFrame(slowDown);
+  }else{
+   spinBtn.disabled=false;
+   statusText.textContent="And now, it rests just for you. 🌹";
+  }
+ }
+ animationFrame=requestAnimationFrame(slowDown);
+}
+
+const sky=document.getElementById("sky");
+for(let i=0;i<85;i++){
+ const s=document.createElement("i");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.animationDelay=Math.random()*4+"s";
+ s.style.animationDuration=2+Math.random()*4+"s";
+ sky.appendChild(s);
+}
+
+function falling(){
+ const el=document.createElement("div");
+ el.textContent=["🌹","🌸","✨","💗"][Math.floor(Math.random()*4)];
+ el.style.cssText=`position:fixed;top:-25px;left:${Math.random()*100}vw;z-index:5;pointer-events:none;animation:fall ${5+Math.random()*4}s linear forwards`;
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),10000);
+}
+const style=document.createElement("style");
+style.textContent="@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}";
+document.head.appendChild(style);
+setInterval(falling,1100);
+
+function showLetter(){
+ document.getElementById("rosePage").classList.remove("active");
+ document.getElementById("letterPage").classList.add("active");
+ window.scrollTo(0,0);
+}
+function showRose(){
+ document.getElementById("letterPage").classList.remove("active");
+ document.getElementById("rosePage").classList.add("active");
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
